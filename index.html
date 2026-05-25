@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>小渔大海·美团智能版vs天财商龙</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    background: #f4f6f9;
+    color: #1c1c1e;
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 顶部品牌条 */
+  .brand-bar {
+    background: linear-gradient(135deg, #0a1628, #1a3a5c);
+    padding: 28px 20px 22px;
+    text-align: center;
+  }
+  .brand-bar h1 {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .brand-bar h1 span { color: #f5c518; }
+  .brand-bar .sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .brand-bar .tags {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .brand-bar .tags span {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #f5c518;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  /* 卡片 */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    margin: 12px 14px;
+    padding: 18px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-title .badge {
+    font-size: 11px;
+    background: #1a3a5c;
+    color: #f5c518;
+    padding: 1px 8px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .card-sub {
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  /* 对比行 */
+  .cmp-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 8px;
+  }
+  .cmp-row:last-child { border-bottom: none; }
+  .cmp-label {
+    flex: 0 0 90px;
+    font-size: 13px;
+    color: #374151;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .cmp-label small {
+    display: block;
+    font-weight: 400;
+    color: #9ca3af;
+    font-size: 11px;
+  }
+  .cmp-vals {
+    flex: 1;
+    min-width: 0;
+  }
+  .cmp-vals .mt {
+    color: #1a56db;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 2px 0;
+  }
+  .cmp-vals .mt::before { content: '✅ '; }
+  .cmp-vals .tcsl {
+    color: #9ca3af;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 2px 0;
+  }
+  .cmp-vals .tcsl::before { content: '❌ '; }
+  .cmp-vals .tcsl-warn {
+    color: #b45309;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 2px 0;
+  }
+  .cmp-vals .tcsl-warn::before { content: '⚠️ '; }
+
+  /* 对老板说 */
+  .boss-block {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #0a1628, #1a3a5c);
+    border-radius: 10px;
+    color: #fff;
+    position: relative;
+  }
+  .boss-block .tag {
+    font-size: 11px;
+    color: #f5c518;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .boss-block p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+  }
+
+  /* vs 对比块 */
+  .vs-block {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .vs-block .side {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .vs-block .side.mt { background: #eef2ff; border: 1px solid #c7d2fe; }
+  .vs-block .side.tcsl { background: #fef2f2; border: 1px solid #fecaca; }
+  .vs-block .side .st { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .vs-block .side.mt .st { color: #1a56db; }
+  .vs-block .side.tcsl .st { color: #dc2626; }
+
+  /* 接招表 */
+  .qa-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .qa-row:last-child { border-bottom: none; }
+  .qa-row .q {
+    font-size: 13px;
+    color: #dc2626;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .qa-row .q::before { content: '💬 '; }
+  .qa-row .a {
+    font-size: 13px;
+    color: #1a56db;
+    line-height: 1.6;
+  }
+  .qa-row .a::before { content: '👉 '; }
+
+  /* 总结条 */
+  .summary-strip {
+    background: linear-gradient(135deg, #0a1628, #1a3a5c);
+    margin: 12px 14px;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .summary-strip .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+  }
+  .summary-strip .item .dot {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background: #f5c518;
+    color: #0a1628;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+  .summary-strip .item .txt {
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.5;
+  }
+  .summary-strip .item .txt strong { color: #f5c518; }
+  .summary-strip .final {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+    color: #f5c518;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .footer-note {
+    text-align: center;
+    padding: 20px;
+    color: #9ca3af;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 品牌条 -->
+<div class="brand-bar">
+  <h1>🐟 小渔大海 <span>×</span> 美团</h1>
+  <div class="sub">VS 天财商龙 · 品牌对比</div>
+  <div class="tags">
+    <span>5店营业</span><span>1店筹备</span><span>6店连锁</span><span>评分4.6~4.8</span>
+  </div>
+</div>
+
+<!-- 1. 供应链 -->
+<div class="card">
+  <div class="card-title">🥇 供应链 <span class="badge">美团碾压</span></div>
+  <div class="card-sub">海鲜火锅的命门是保鲜+损耗，TCSL这块几乎空白</div>
+
+  <div class="cmp-row">
+    <div class="cmp-label">🦐 开封效期<small>海鲜保质期管理</small></div>
+    <div class="cmp-vals">
+      <div class="mt">开封后自动倒计时·过期预警·报损结转</div>
+      <div class="tcsl">不支持</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">📉 联动沽清<small>库存不足自动下架</small></div>
+    <div class="cmp-vals">
+      <div class="mt">堂食+外卖全渠道自动沽清</div>
+      <div class="tcsl">不支持</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">🔮 智能备餐<small>明天买多少海鲜</small></div>
+    <div class="cmp-vals">
+      <div class="mt">算法预估营业额→自动下发备餐比例</div>
+      <div class="tcsl-warn">仅千人点击率简单预估</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">💰 成本精细<small>每日食材成本</small></div>
+    <div class="cmp-vals">
+      <div class="mt">管控目标+诊断分析+日报月报</div>
+      <div class="tcsl">不支持</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">🏪 比价采购<small>海鲜价格对比</small></div>
+    <div class="cmp-vals">
+      <div class="mt">快驴+全国批发市场多渠道比价</div>
+      <div class="tcsl">不支持</div>
+    </div>
+  </div>
+
+  <div class="boss-block">
+    <div class="tag">🎯 对老板说</div>
+    <p>海鲜损耗是火锅店最大隐性成本。美团从采购比价→库存→效期→沽清→成本全链路管住，每天海鲜采购量算到斤。TCSL这方面几乎空白。</p>
+  </div>
+</div>
+
+<!-- 2. 连锁管控 -->
+<div class="card">
+  <div class="card-title">📈 连锁6店统管 <span class="badge">总部刚需</span></div>
+  <div class="card-sub">小渔大海6店连锁，总部需要一个统管全局的系统</div>
+
+  <div class="cmp-row">
+    <div class="cmp-label">📋 统一对账</div>
+    <div class="cmp-vals">
+      <div class="mt">美团/点评/抖音/快手/淘宝/京东一屏对完</div>
+      <div class="tcsl" style="color:#dc2626;font-weight:500;">❌ 没有对账模块！6店人工对账</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">🎯 会员体系</div>
+    <div class="cmp-vals">
+      <div class="mt">全渠道会员·团购顾客→私域·储值权益卡</div>
+      <div class="tcsl-warn">仅有CRM7，报表能力弱</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">📢 营销下发</div>
+    <div class="cmp-vals">
+      <div class="mt">50+营销玩法·一键下发全部门店</div>
+      <div class="tcsl-warn">仅10+种</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">💳 团购管理</div>
+    <div class="cmp-vals">
+      <div class="mt">数据分析+套餐推荐+推广建议</div>
+      <div class="tcsl">无团购分析</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">📱 小程序</div>
+    <div class="cmp-vals">
+      <div class="mt">120+模板·嵌入美团排队/门店页引流</div>
+      <div class="tcsl-warn">仅20套·无流量打通</div>
+    </div>
+  </div>
+
+  <div class="boss-block">
+    <div class="tag">🎯 对老板说</div>
+    <p>天财商龙<strong>没有对账模块</strong>——6家店每天在美团、点评、抖音、外卖卖了多少钱，财务得人工对。美团一个后台全完事。团购经营分析也是TCSL盲区。</p>
+  </div>
+</div>
+
+<!-- 3. 平台流量 -->
+<div class="card">
+  <div class="card-title">🔥 平台流量 <span class="badge">美团独有</span></div>
+  <div class="card-sub">天塔店（4.7新店）+天拖店（重启）最缺流量。TCSL是工具不带客。</div>
+
+  <div class="cmp-row">
+    <div class="cmp-label">🆕 天塔4.7引流</div>
+    <div class="cmp-vals">
+      <div class="mt">潜客营销：浏览/收藏过的顾客→自动发券→到店</div>
+      <div class="tcsl">无平台流量</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">🔧 天拖店重启</div>
+    <div class="cmp-vals">
+      <div class="mt">开业上团购·点评门店页·排队系统引流</div>
+      <div class="tcsl">无此能力</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">🏆 张家窝冲必吃榜</div>
+    <div class="cmp-vals">
+      <div class="mt">评价专家：AI回复+差评智能申诉+舆情预警</div>
+      <div class="tcsl">仅基础评价查看</div>
+    </div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-label">🎯 老店提频</div>
+    <div class="cmp-vals">
+      <div class="mt">团购会员卡·排队展示会员权益</div>
+      <div class="tcsl">不支持</div>
+    </div>
+  </div>
+
+  <div class="boss-block">
+    <div class="tag">🎯 对老板说</div>
+    <p>天财商龙就是收银工具，<strong>不带客</strong>。美团是工具+7亿用户流量池——天塔店周边3公里十几万人在用美团，潜客营销能筛出「来过附近但没进店的」发券引流，TCSL永远做不到。</p>
+  </div>
+</div>
+
+<!-- 4. 资金安全 -->
+<div class="card">
+  <div class="card-title">💰 资金安全 <span class="badge">核心风险</span></div>
+
+  <div class="vs-block">
+    <div class="side mt">
+      <div class="st">✅ 美团</div>
+      有支付牌照·实时到账/T+1<br>7×24客服·零事故
+    </div>
+    <div class="side tcsl">
+      <div class="st">⚠️ 天财商龙</div>
+      2023年流水提现迟滞·欠款<br>靠融资/拍卖还钱
+    </div>
+  </div>
+
+  <div class="boss-block">
+    <div class="tag">🎯 对老板说</div>
+    <p>6家店每天流水不小。选一个<strong>2023年欠过客户钱</strong>的系统，万一再出问题钱压在里边怎么办？美团有支付牌照，实时到账，零事故。</p>
+  </div>
+</div>
+
+<!-- 5. 竞品接招 -->
+<div class="card">
+  <div class="card-title">🎯 天财商龙怎么说·怎么接</div>
+
+  <div class="qa-row">
+    <div class="q">"我们正餐功能更细"</div>
+    <div class="a">小渔大海是一人一锅火锅，不是宴席。长按沽清、快捷结账、盲扫会员这些火锅高频操作，美团体验更好</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"我们厨师绩效管理强"</div>
+    <div class="a">火锅店后厨主要切配摆盘，不是炒菜档口。海鲜备餐预估+效期管理才是真痛点，TCSL不支持</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"我们宴席预订强"</div>
+    <div class="a">小渔大海不做宴席。在线订座+排队引流才是你们需要的</div>
+  </div>
+  <div class="qa-row">
+    <div class="q">"我们有20多年历史"</div>
+    <div class="a">28年没错，但2023年欠款也是事实。美团7×24客服+150城落地团队，服务不比TCSL差</div>
+  </div>
+</div>
+
+<!-- 总结 -->
+<div class="summary-strip">
+  <div class="item">
+    <div class="dot">1</div>
+    <div class="txt"><strong>供应链</strong>：海鲜效期+联动沽清+智能备餐+成本管控→TCSL全无</div>
+  </div>
+  <div class="item">
+    <div class="dot">2</div>
+    <div class="txt"><strong>连锁管控</strong>：统一对账（TCSL❌无此模块）+统一会员+统一营销</div>
+  </div>
+  <div class="item">
+    <div class="dot">3</div>
+    <div class="txt"><strong>平台流量</strong>：潜客营销+评价专家+商圈选址→TCSL不带客</div>
+  </div>
+  <div class="item">
+    <div class="dot">4</div>
+    <div class="txt"><strong>资金安全</strong>：美团有牌照实时到账零事故 · TCSL有欠款前科</div>
+  </div>
+  <div class="final">
+    🐟 小渔大海6店连锁，选美团一站到位
+  </div>
+</div>
+
+<div class="footer-note">
+  娄苏 制 · 小渔大海品牌合作推进
+</div>
+
+</body>
+</html>
